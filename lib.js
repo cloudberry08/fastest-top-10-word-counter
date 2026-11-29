@@ -1,7 +1,7 @@
 // Round 4b sidecar: main.ts (17 B) imports this file. Logic = v4 golfed.
 // No mkdir guard (harness mkdirs /output before spawn) and no .in check
 // (harness stages .in only). Static import only; no eval/Function/dynamic import.
-const fs=require('node:fs')
+const fs = require('node:fs');
 let F=fs.readdirSync('/input').sort()
 for(let k=0;k<F.length;k++){
 let i=F[k].slice(0,-3),b=fs.readFileSync('/input/'+i+'.in'),n=b.length,C=1024,M=C-1,S=new Int32Array(C),H=new Int32Array(C),D=0,O=new Int32Array(256),L=new Int32Array(256),N=new Int32Array(256),U=new Int32Array(256),A=new Uint8Array(4096),P=0
