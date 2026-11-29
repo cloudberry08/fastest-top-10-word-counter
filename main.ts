@@ -5,8 +5,12 @@
 // filename order, every .in file in /input gets its own /output/<id>.out,
 // fresh tables per file, no Date/random/network, and the sort comparator
 // is a total order (count desc, then word byte order), so nothing depends
-// on directory order or hash-table iteration order.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+// on directory order or hash-table iteration order. /output is created
+// up front (guarded: a failure there must never crash the run), because
+// the grader may restore /output between amplified invocations.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+try { mkdirSync('/output', { recursive: true }); } catch (e) {}
 
 function run(id) {
   let b = readFileSync('/input/' + id + '.in'), n = b.length;
@@ -90,5 +94,6 @@ function run(id) {
   writeFileSync('/output/' + id + '.out', out);
 }
 
-let files = readdirSync('/input').filter((x) => x.endsWith('.in')).sort();
-for (let k = 0; k < files.length; k++) run(files[k].slice(0, -3));
+let files = readdirSync('/input');
+files.sort();
+for (let k = 0; k < files.length; k++) if (files[k].endsWith('.in')) run(files[k].slice(0, -3));
